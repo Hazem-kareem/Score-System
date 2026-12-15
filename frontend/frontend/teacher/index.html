@@ -11,6 +11,8 @@
     <!-- Toast Notification Container -->
     <div id="toast-container" class="toast-container"></div>
 
+    <div class="sidebar-overlay"></div>
+
     <div class="dashboard-container">
         <!-- Sidebar -->
         <aside class="sidebar">
@@ -45,6 +47,7 @@
         <!-- Main Content -->
         <main class="main-content">
             <header class="top-header">
+                <button type="button" class="menu-toggle" onclick="toggleSidebar()" aria-label="القائمة"><i class="fa-solid fa-bars"></i></button>
                 <h1 id="page-title">الدرجات</h1>
                 <div class="user-profile-badge">
                     <span id="user-display">المعلم</span>
@@ -237,6 +240,7 @@
         </div>
     </div>
 
+    <script src="../assets/js/ui.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
