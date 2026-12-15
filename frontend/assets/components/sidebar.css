@@ -1,0 +1,109 @@
+/* ===== تصميم السايد بار الشامل (شاشات كبيرة وموبايل) ===== */
+:root {
+    --sidebar-width: 260px;
+}
+
+/* السايد بار للشاشات الكبيرة */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--surface-1, #181a20);
+    border-left: 1px solid var(--border-color, #2e323d);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px 15px;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    z-index: 1000;
+    transition: right 0.3s ease-in-out;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--border-color, #2e323d);
+}
+
+.logo-icon {
+    font-size: 1.8rem;
+    color: var(--accent, #e5a93c);
+}
+
+.sidebar-header h2 {
+    font-size: 1.2rem;
+    color: var(--text-main, #f1f2f4);
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-grow: 1;
+}
+
+.menu-label {
+    font-size: 0.75rem;
+    color: var(--text-muted, #8e94a0);
+    margin: 15px 10px 5px;
+}
+
+.sidebar-menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    color: var(--text-muted, #8e94a0);
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.sidebar-menu a:hover, .sidebar-menu a.active {
+    background-color: var(--surface-2, #22252e);
+    color: var(--accent, #e5a93c);
+}
+
+.sidebar-footer {
+    padding-top: 15px;
+    border-top: 1px solid var(--border-color, #2e323d);
+}
+
+/* زرار الهامبرجر للموبايل */
+.mobile-menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface-1, #181a20);
+    border: 1px solid var(--border-color, #2e323d);
+    color: var(--text-main, #f1f2f4);
+    font-size: 1.2rem;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* ===== التجاوب مع الموبايل ===== */
+@media (max-width: 768px) {
+    .mobile-menu-toggle {
+        display: flex;
+    }
+
+    .sidebar {
+        right: -280px; /* مخفي جهة اليمين */
+        box-shadow: -5px 0 25px rgba(0,0,0,0.5);
+    }
+
+    .sidebar.open {
+        right: 0; /* يظهر عند فتح القائمة */
+    }
+
+    .main-content {
+        margin-right: 0 !important;
+        width: 100% !important;
+    }
+}

@@ -8,30 +8,39 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <div class="sidebar-overlay"></div>
-
     <div class="dashboard-container">
         <!-- Sidebar -->
         <aside class="sidebar">
-            <div class="sidebar-header">
-                <i class="fa-solid fa-graduation-cap logo-icon"></i>
-                <h2 id="sidebar-student-name">بوابة الطالب</h2>
+            <div class="sidebar-brand">
+                <div class="mark">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div class="titles">
+                    <strong>بوابة الطالب</strong>
+                    <span id="sidebar-student-name">نظام الدرجات</span>
+                </div>
             </div>
-
-            <nav class="sidebar-menu">
-                <div class="menu-label">القائمة الرئيسية</div>
-                <a href="#" id="nav-grades" class="active" onclick="switchMainTab('grades')">
-                    <i class="fa-solid fa-chart-simple"></i> الدرجات
-                </a>
-                <a href="#" id="nav-teachers" onclick="switchMainTab('teachers')">
-                    <i class="fa-solid fa-chalkboard-user"></i> المدرسين والمواد
-                </a>
-
-                <div class="menu-label">الحساب</div>
-                <a href="#" id="nav-account" onclick="switchMainTab('account')">
-                    <i class="fa-solid fa-address-card"></i> الحساب الشخصي
-                </a>
-            </nav>
+            
+            <ul class="sidebar-menu">
+                <li class="sidebar-label">القائمة الرئيسية</li>
+                <li>
+                    <a href="#" id="nav-grades" class="active" onclick="switchMainTab('grades')">
+                        <i class="fa-solid fa-chart-simple"></i> الدرجات
+                    </a>
+                </li>
+                <li>
+                    <a href="#" id="nav-teachers" onclick="switchMainTab('teachers')">
+                        <i class="fa-solid fa-chalkboard-user"></i> المدرسين والمواد
+                    </a>
+                </li>
+                
+                <li class="sidebar-label">الحساب</li>
+                <li>
+                    <a href="#" id="nav-account" onclick="switchMainTab('account')">
+                        <i class="fa-solid fa-address-card"></i> الحساب الشخصي
+                    </a>
+                </li>
+            </ul>
 
             <div class="sidebar-footer">
                 <button class="btn-logout" onclick="logout()">
@@ -42,27 +51,31 @@
 
         <!-- Main Content -->
         <main class="main-content">
-            <header class="top-header">
-                <button type="button" class="menu-toggle" onclick="toggleSidebar()" aria-label="القائمة"><i class="fa-solid fa-bars"></i></button>
-                <h1 id="page-title">الدرجات</h1>
-                <div class="user-profile-badge">
+            <header class="top-bar">
+                <div>
+                    <h1 id="page-title">الدرجات</h1>
+                </div>
+                <div class="user-chip">
                     <span id="user-display">الطالب</span>
-                    <div id="user-initials" class="avatar-circle">ط</div>
+                    <div id="user-initials" class="initials">ط</div>
                 </div>
             </header>
 
             <!-- Section 1: Grades -->
             <section id="section-grades" class="tab-content">
-                <div class="section-actions">
-                    <div class="subnav-toggle">
-                        <button id="subnav-weekly" class="subnav-btn active" onclick="switchGradesSubTab('weekly')">تقييمات الأسابيع</button>
-                        <button id="subnav-monthly" class="subnav-btn" onclick="switchGradesSubTab('monthly')">امتحانات الشهور</button>
-                    </div>
+                <div class="sub-navbar">
+                    <button id="subnav-weekly" class="subnav-btn active" onclick="switchGradesSubTab('weekly')">
+                        <i class="fa-solid fa-calendar-week"></i> تقييمات الأسابيع
+                    </button>
+                    <button id="subnav-monthly" class="subnav-btn" onclick="switchGradesSubTab('monthly')">
+                        <i class="fa-solid fa-award"></i> امتحانات الشهور
+                    </button>
                 </div>
 
+                <!-- Weekly Grades View -->
                 <div id="grades-weekly-view" class="grades-sub-view">
-                    <div class="table-card">
-                        <table class="data-table">
+                    <div class="card">
+                        <table>
                             <thead>
                                 <tr>
                                     <th>المعلم</th>
@@ -74,14 +87,17 @@
                                     <th>المجموع</th>
                                 </tr>
                             </thead>
-                            <tbody id="weekly-marks-body"></tbody>
+                            <tbody id="weekly-marks-body">
+                                <!-- Dynamic rows -->
+                            </tbody>
                         </table>
                     </div>
                 </div>
 
+                <!-- Monthly Grades View -->
                 <div id="grades-monthly-view" class="grades-sub-view hidden">
-                    <div class="table-card">
-                        <table class="data-table">
+                    <div class="card">
+                        <table>
                             <thead>
                                 <tr>
                                     <th>المعلم</th>
@@ -90,7 +106,9 @@
                                     <th>الدرجة</th>
                                 </tr>
                             </thead>
-                            <tbody id="monthly-marks-body"></tbody>
+                            <tbody id="monthly-marks-body">
+                                <!-- Dynamic rows -->
+                            </tbody>
                         </table>
                     </div>
                 </div>
@@ -98,8 +116,8 @@
 
             <!-- Section 2: Teachers & Subjects -->
             <section id="section-teachers" class="tab-content hidden">
-                <div class="table-card">
-                    <table class="data-table">
+                <div class="card">
+                    <table>
                         <thead>
                             <tr>
                                 <th>#</th>
@@ -108,26 +126,27 @@
                                 <th>البريد الإلكتروني</th>
                             </tr>
                         </thead>
-                        <tbody id="teachers-body"></tbody>
+                        <tbody id="teachers-body">
+                            <!-- Dynamic rows -->
+                        </tbody>
                     </table>
                 </div>
             </section>
 
             <!-- Section 3: Profile -->
             <section id="section-account" class="tab-content hidden">
-                <div class="profile-card">
-                    <div class="profile-avatar" id="profile-avatar">ط</div>
+                <div class="card profile-card">
+                    <div class="avatar" id="profile-avatar">ط</div>
                     <div class="profile-details">
                         <h2 id="profile-username">...</h2>
                         <p id="profile-email" class="profile-email">...</p>
-                        <span id="profile-role" class="badge-role">الصلاحية: طالب</span>
+                        <span id="profile-role" class="role-badge">الصلاحية: طالب</span>
                     </div>
                 </div>
             </section>
         </main>
     </div>
 
-    <script src="../assets/js/ui.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
